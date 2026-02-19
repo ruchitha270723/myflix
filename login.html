@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MyFlix – Sign In</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="auth-page">
+    <header class="nav nav-solid">
+      <div class="nav-left">
+        <a href="./index.html" class="logo">MyFlix</a>
+      </div>
+      <div class="nav-right">
+        <a href="./signup.html" class="btn btn-small btn-secondary">Sign Up</a>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-shell">
+        <div class="auth-visual">
+          <div class="auth-visual-card">
+            <p class="auth-tagline">_Toolkit</p>
+            <h2 class="auth-visual-title">
+              Simple Web <br />
+              <span>Login &amp; Sign‑up</span> Page
+            </h2>
+            <p class="auth-visual-text">
+              Welcome to the community<br />
+              Login to explore
+            </p>
+            <div class="auth-dots">
+              <div class="auth-dot active"></div>
+              <div class="auth-dot"></div>
+              <div class="auth-dot"></div>
+              <div class="auth-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-panel">
+          <h1 class="auth-title">Login your account!</h1>
+
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-mode="email">E-mail</button>
+            <button type="button" class="auth-tab" data-mode="mobile">Mobile Number</button>
+          </div>
+
+          <form id="loginForm" class="auth-form active" autocomplete="on">
+            <div class="auth-field auth-field-email">
+              <label class="auth-label" for="email">Email</label>
+              <div class="auth-input-wrap">
+                <svg class="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <input
+                  id="email"
+                  class="auth-input"
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="Email"
+                />
+              </div>
+            </div>
+            <div class="auth-field auth-field-mobile" style="display: none;">
+              <label class="auth-label" for="mobile">Mobile Number</label>
+              <div class="auth-input-wrap">
+                <svg class="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+                <input id="mobile" class="auth-input" type="tel" name="mobile" placeholder="Mobile Number" />
+              </div>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="password">Password</label>
+              <div class="auth-input-wrap">
+                <svg class="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input
+                  id="password"
+                  class="auth-input"
+                  type="password"
+                  name="password"
+                  required
+                  minlength="6"
+                  placeholder="Password"
+                />
+              </div>
+            </div>
+
+            <div class="auth-extra">
+              <label class="auth-checkbox-label">
+                <input type="checkbox" name="remember" />
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="auth-label">Forgot password?</a>
+            </div>
+
+            <p id="errorBox" class="auth-error" style="display: none"></p>
+
+            <button type="submit" class="btn btn-primary auth-submit">
+              Continue
+            </button>
+          </form>
+
+          <div class="auth-divider">Sign in With</div>
+          <div class="auth-social-row">
+            <button type="button" class="auth-social-btn" title="Google"><span>G</span></button>
+            <button type="button" class="auth-social-btn" title="Facebook"><span>f</span></button>
+          </div>
+
+          <p class="auth-footer-text">
+            Don&apos;t have an account?
+            <a href="./signup.html">Sign up</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer auth-footer">
+      <p>
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
+    </footer>
+
+    <script type="module">
+      import { setUser, validateEmail } from './auth.js';
+
+      const loginForm = document.getElementById('loginForm');
+      const errorBox = document.getElementById('errorBox');
+      const tabs = document.querySelectorAll('.auth-tab');
+      const emailBlock = document.querySelector('.auth-field-email');
+      const mobileBlock = document.querySelector('.auth-field-mobile');
+      const emailInput = document.getElementById('email');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const mode = tab.getAttribute('data-mode');
+          if (mode === 'email') {
+            emailBlock.style.display = '';
+            mobileBlock.style.display = 'none';
+            emailInput.required = true;
+          } else {
+            emailBlock.style.display = 'none';
+            mobileBlock.style.display = '';
+            emailInput.required = false;
+          }
+        });
+      });
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.style.display = 'block';
+      }
+
+      function clearError() {
+        errorBox.textContent = '';
+        errorBox.style.display = 'none';
+      }
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearError();
+
+        const formData = new FormData(loginForm);
+        const email = String(formData.get('email') || '').trim();
+        const password = String(formData.get('password') || '');
+
+        if (document.querySelector('.auth-tab[data-mode="email"]').classList.contains('active')) {
+          if (!validateEmail(email)) return showError('Please enter a valid email.');
+        }
+        if (password.length < 6)
+          return showError('Password must be at least 6 characters.');
+
+        setUser({ email: email || formData.get('mobile') || 'user' });
+        window.location.href = './index.html';
+      });
+    </script>
+  </body>
+</html>
+

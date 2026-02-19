@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MyFlix – Sign Up</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="auth-page">
+    <header class="nav nav-solid">
+      <div class="nav-left">
+        <a href="./index.html" class="logo">MyFlix</a>
+      </div>
+      <div class="nav-right">
+        <a href="./login.html" class="btn btn-small btn-ghost">Sign In</a>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-shell">
+        <div class="auth-visual">
+          <div class="auth-visual-card">
+            <p class="auth-tagline">_Toolkit</p>
+            <h2 class="auth-visual-title">
+              Simple Web <br />
+              <span>Login &amp; Sign‑up</span> Page
+            </h2>
+            <p class="auth-visual-text">
+              Welcome to the community<br />
+              Sign up to explore
+            </p>
+            <div class="auth-dots">
+              <div class="auth-dot active"></div>
+              <div class="auth-dot"></div>
+              <div class="auth-dot"></div>
+              <div class="auth-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-panel">
+          <h1 class="auth-title">Create your account</h1>
+          <p class="auth-subtitle">
+            Sign up in a minute and start building your personal watchlist.
+          </p>
+
+          <form id="signupForm" class="auth-form active" autocomplete="on">
+            <div class="auth-field">
+              <label class="auth-label" for="name">Full name</label>
+              <input
+                id="name"
+                class="auth-input"
+                type="text"
+                name="name"
+                required
+                placeholder="Your name"
+              />
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="email">Email</label>
+              <input
+                id="email"
+                class="auth-input"
+                type="email"
+                name="email"
+                required
+                placeholder="you@example.com"
+              />
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="password">Password</label>
+              <input
+                id="password"
+                class="auth-input"
+                type="password"
+                name="password"
+                required
+                minlength="6"
+                placeholder="At least 6 characters"
+              />
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="confirm">Confirm password</label>
+              <input
+                id="confirm"
+                class="auth-input"
+                type="password"
+                name="confirm"
+                required
+                minlength="6"
+                placeholder="Repeat password"
+              />
+            </div>
+
+            <p id="errorBox" class="auth-error" style="display: none"></p>
+
+            <button type="submit" class="btn btn-primary auth-submit">
+              Sign Up
+            </button>
+          </form>
+
+          <div class="auth-divider">Sign up With</div>
+          <div class="auth-social-row">
+            <button type="button" class="auth-social-btn" title="Google"><span>G</span></button>
+            <button type="button" class="auth-social-btn" title="Facebook"><span>f</span></button>
+          </div>
+
+          <p class="auth-footer-text">
+            Already have an account?
+            <a href="./login.html">Sign in</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer auth-footer">
+      <p>
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
+    </footer>
+
+    <script type="module">
+      import { setUser, validateEmail } from './auth.js';
+
+      const signupForm = document.getElementById('signupForm');
+      const errorBox = document.getElementById('errorBox');
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.style.display = 'block';
+      }
+
+      function clearError() {
+        errorBox.textContent = '';
+        errorBox.style.display = 'none';
+      }
+
+      signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearError();
+
+        const formData = new FormData(signupForm);
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const password = String(formData.get('password') || '');
+        const confirm = String(formData.get('confirm') || '');
+
+        if (!name) return showError('Please enter your name.');
+        if (!validateEmail(email)) return showError('Please enter a valid email.');
+        if (password.length < 6)
+          return showError('Password must be at least 6 characters.');
+        if (password !== confirm) return showError('Passwords do not match.');
+
+        // Demo signup: store user locally and go to home.
+        setUser({ name, email });
+        window.location.href = './index.html';
+      });
+    </script>
+  </body>
+</html>
+

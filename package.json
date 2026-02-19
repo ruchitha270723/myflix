@@ -1,0 +1,19 @@
+{
+  "name": "myflix-tmdb-frontend",
+  "version": "1.0.0",
+  "description": "A simple Netflix-style landing page that displays movies from TMDB using their v3 API.",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "tmdb",
+    "netflix",
+    "movies",
+    "frontend"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
+

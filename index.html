@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MyFlix – Netflix Style TMDB Client</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-left">
+        <div class="logo">MyFlix</div>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="#" class="nav-link">TV Shows</a>
+          <a href="#" class="nav-link">Movies</a>
+          <a href="#" class="nav-link">New & Popular</a>
+          <a href="#" class="nav-link">My List</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search"
+        />
+        <a
+          id="navSignIn"
+          href="./login.html"
+          class="btn btn-small btn-secondary"
+          >Sign In</a
+        >
+        <div id="navUserBadge" class="avatar" style="display: none">U</div>
+        <button
+          id="navLogout"
+          class="btn btn-small btn-ghost"
+          style="display: none"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1 id="heroTitle" class="hero-title"></h1>
+          <p id="heroOverview" class="hero-overview"></p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary">Play</button>
+            <button class="btn btn-secondary">More Info</button>
+          </div>
+        </div>
+        <div class="hero-fade-bottom"></div>
+      </section>
+
+      <section class="rows">
+        <div class="row">
+          <h2 class="row-title">Trending Now</h2>
+          <div class="row-posters" id="row-trending"></div>
+        </div>
+
+        <div class="row">
+          <h2 class="row-title">Top Rated</h2>
+          <div class="row-posters" id="row-top-rated"></div>
+        </div>
+
+        <div class="row">
+          <h2 class="row-title">Action Movies</h2>
+          <div class="row-posters" id="row-action"></div>
+        </div>
+
+        <div class="row">
+          <h2 class="row-title">Comedy Movies</h2>
+          <div class="row-posters" id="row-comedy"></div>
+        </div>
+
+        <div class="row">
+          <h2 class="row-title">Horror Movies</h2>
+          <div class="row-posters" id="row-horror"></div>
+        </div>
+
+        <div class="row">
+          <h2 class="row-title">Romance Movies</h2>
+          <div class="row-posters" id="row-romance"></div>
+        </div>
+
+        <div class="row">
+          <h2 class="row-title">Documentaries</h2>
+          <div class="row-posters" id="row-documentary"></div>
+        </div>
+
+        <div class="row">
+          <h2 class="row-title">Search Results</h2>
+          <div class="row-posters" id="row-search"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
+    </footer>
+
+    <script type="module">
+      import { initNavAuth } from './auth.js';
+      initNavAuth({
+        signInLinkId: 'navSignIn',
+        userBadgeId: 'navUserBadge',
+        logoutBtnId: 'navLogout',
+      });
+    </script>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
+

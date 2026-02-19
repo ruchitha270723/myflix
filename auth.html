@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MyFlix – Sign In / Sign Up</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="auth-page">
+    <header class="nav nav-solid">
+      <div class="nav-left">
+        <a href="./index.html" class="logo">MyFlix</a>
+      </div>
+      <div class="nav-right">
+        <a href="./index.html" class="btn btn-small btn-ghost">Back to Home</a>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-card">
+        <h1 class="auth-title">Welcome back</h1>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-target="login">Sign In</button>
+          <button class="auth-tab" data-target="signup">Sign Up</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active" autocomplete="on">
+          <div class="auth-field">
+            <label class="auth-label" for="loginEmail">Email</label>
+            <input
+              id="loginEmail"
+              class="auth-input"
+              type="email"
+              name="email"
+              required
+              placeholder="you@example.com"
+            />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="loginPassword">Password</label>
+            <input
+              id="loginPassword"
+              class="auth-input"
+              type="password"
+              name="password"
+              required
+              minlength="6"
+              placeholder="Your password"
+            />
+          </div>
+          <div class="auth-extra">
+            <label class="auth-checkbox-label">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="auth-label">Need help?</a>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">
+            Sign In
+          </button>
+        </form>
+
+        <form id="signupForm" class="auth-form" autocomplete="on">
+          <div class="auth-field">
+            <label class="auth-label" for="signupName">Full name</label>
+            <input
+              id="signupName"
+              class="auth-input"
+              type="text"
+              name="name"
+              required
+              placeholder="Your name"
+            />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="signupEmail">Email</label>
+            <input
+              id="signupEmail"
+              class="auth-input"
+              type="email"
+              name="email"
+              required
+              placeholder="you@example.com"
+            />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="signupPassword">Password</label>
+            <input
+              id="signupPassword"
+              class="auth-input"
+              type="password"
+              name="password"
+              required
+              minlength="6"
+              placeholder="At least 6 characters"
+            />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="signupConfirm">Confirm password</label>
+            <input
+              id="signupConfirm"
+              class="auth-input"
+              type="password"
+              name="confirm"
+              required
+              minlength="6"
+              placeholder="Repeat password"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">
+            Create Account
+          </button>
+        </form>
+
+        <p class="auth-footer-text">
+          This is a demo UI only. To wire this to a real backend, submit these
+          forms to your authentication API and handle tokens before loading the
+          main MyFlix page.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer auth-footer">
+      <p>
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.auth-tab');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((t) => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            const target = tab.getAttribute('data-target');
+            if (target === 'login') {
+              loginForm.classList.add('active');
+              signupForm.classList.remove('active');
+            } else {
+              signupForm.classList.add('active');
+              loginForm.classList.remove('active');
+            }
+          });
+        });
+
+        function handleDemoSubmit(e, type) {
+          e.preventDefault();
+          alert(type + ' form submitted. Replace this with real auth logic.');
+        }
+
+        loginForm.addEventListener('submit', (e) =>
+          handleDemoSubmit(e, 'Sign in')
+        );
+        signupForm.addEventListener('submit', (e) =>
+          handleDemoSubmit(e, 'Sign up')
+        );
+      });
+    </script>
+  </body>
+</html>
+
